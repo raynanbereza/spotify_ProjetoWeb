@@ -1,0 +1,66 @@
+/*
+* 
+* @author Jamilton Damasceno
+*/
+body {
+    background: url(../imagens/capa.png),
+        url(../imagens/ruido.png),
+        linear-gradient(50deg, #1ed760, #0b5d2a);
+    background-attachment: fixed;
+}
+
+.navbar-custom .nav-link {
+    color: white;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #8bf0e1;
+}
+
+.rotacionar {
+    transform: rotate(30deg);
+    padding-left: 80px;
+}
+
+/* Tipografia */
+.btn-custom {
+    color: white;
+    border-radius: 50px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+}
+
+.btn-roxo {
+    background-color: #1ed760;
+}
+
+.btn-roxo:hover {
+    background-color: #0b5d2a;
+    color: white;
+}
+
+.btn-branco {
+    border: 2px solid white;
+}
+
+.btn-branco:hover {
+    background-color: white;
+    color: black;
+}
+
+h1.destaque {
+    font-size: clamp(2rem, 10vw, 6rem);
+}
+
+#servicos h2,
+h3 {
+    color: #6f42c1;
+}
+
+#recursos {
+    color: white;
+}
+
+#recursos h5 {
+    color: #9bf0e1;
+}

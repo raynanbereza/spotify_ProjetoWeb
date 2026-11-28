@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - Spotify</title>
+  <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+    /* ===== Tema Claro (Padrão) ===== */
+    body {
+      background: #ffffff;
+      min-height: 100vh;
+      color: #121212;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Logo do Spotify em preto no tema claro */
+    .logo-spotify img {
+      filter: brightness(0);
+      transition: filter 0.3s;
+    }
+
+    .login-card {
+      max-width: 450px;
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .login-card .form-control {
+      background: #ffffff;
+      color: #121212;
+      border: 1px solid #727272;
+      padding: .75rem;
+    }
+
+    .login-card .form-control:hover { border-color: #000; }
+
+    .login-card .form-control:focus {
+      border-color: #000;
+      box-shadow: 0 0 0 2px #000;
+    }
+
+    .login-card .form-control::placeholder { color: #6a6a6a; }
+
+    .btn-entrar {
+      background: #1ed760;
+      color: #000;
+      font-weight: 700;
+      border-radius: 500px;
+      padding: .8rem;
+    }
+
+    .btn-entrar:hover { background: #3be477; color: #000; }
+
+    .btn-social {
+      border: 1px solid #727272;
+      color: #121212;
+      border-radius: 500px;
+      padding: .7rem;
+      font-weight: 700;
+    }
+
+    .btn-social:hover { border-color: #000; color: #000; }
+
+    .divisor { border-color: #ccc; opacity: 1; }
+    .login-card a { color: #121212; }
+    .link-suave { color: #535353 !important; text-decoration: none; }
+    .link-suave:hover { color: #000 !important; text-decoration: underline; }
+
+    /* ===== Tema Escuro ===== */
+    body.escuro {
+      background: linear-gradient(#1f1f1f, #000 60%);
+      color: #fff;
+    }
+
+    /* Restaura o logótipo branco no tema escuro */
+    body.escuro .logo-spotify img {
+      filter: none;
+    }
+
+    body.escuro .login-card {
+      background: #121212;
+      border: none;
+      box-shadow: none;
+    }
+
+    body.escuro .login-card .form-control {
+      background: #121212;
+      color: #fff;
+      border-color: #727272;
+    }
+
+    body.escuro .login-card .form-control:hover,
+    body.escuro .login-card .form-control:focus {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px #fff;
+    }
+
+    body.escuro .login-card .form-control::placeholder { color: #a7a7a7; }
+
+    body.escuro .btn-social {
+      border-color: #727272;
+      color: #fff;
+    }
+
+    body.escuro .btn-social:hover { border-color: #fff; color: #fff; }
+
+    body.escuro .divisor { border-color: #292929; }
+    body.escuro .login-card a { color: #fff; }
+    body.escuro .link-suave { color: #a7a7a7 !important; }
+    body.escuro .link-suave:hover { color: #fff !important; }
+  </style>
+</head>
+
+<body class="d-flex flex-column align-items-center justify-content-center py-5 px-3 position-relative">
+  
+  <!-- Botão amarelo posicionado no canto superior direito -->
+  <button type="button" id="btn-tema" class="btn btn-outline-warning position-absolute top-0 end-0 m-3" aria-label="Alternar tema claro e escuro">
+    <i class="bi bi-moon-stars-fill"></i> Tema escuro
+  </button>
+
+  <!-- Logo do Spotify com alternância de cor -->
+  <a href="index.html" class="logo-spotify mb-4" aria-label="Voltar para a página inicial">
+    <img src="imagens/spotify.svg" width="142" alt="Spotify">
+  </a>
+
+  <main class="login-card w-100">
+    <h1 class="h2 fw-bold text-center mb-4">Entrar no Spotify</h1>
+
+    <div class="d-grid gap-2">
+      <button type="button" class="btn btn-social"><i class="bi bi-google me-2"></i>Continuar com o Google</button>
+      <button type="button" class="btn btn-social"><i class="bi bi-facebook me-2"></i>Continuar com o Facebook</button>
+      <button type="button" class="btn btn-social"><i class="bi bi-apple me-2"></i>Continuar com a Apple</button>
+    </div>
+
+    <hr class="divisor my-4">
+
+    <form id="form-login" novalidate>
+      <div class="mb-3">
+        <label for="email" class="form-label fw-bold">E-mail ou nome de usuário</label>
+        <input type="text" class="form-control" id="email" name="email" placeholder="E-mail ou nome de usuário" autocomplete="username" required>
+        <div class="text-danger small mt-1 d-none" id="erro-email">Informe seu e-mail ou nome de usuário.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="senha" class="form-label fw-bold">Senha</label>
+        <div class="input-group">
+          <input type="password" class="form-control" id="senha" name="senha" placeholder="Senha" autocomplete="current-password" required>
+          <!-- Ícone inicial ajustado para bi-eye-slash pois a palavra-passe inicia oculta -->
+          <button class="btn btn-social" type="button" id="ver-senha" aria-label="Mostrar senha">
+            <i class="bi bi-eye-slash"></i>
+          </button>
+        </div>
+        <div class="text-danger small mt-1 d-none" id="erro-senha">Informe sua senha.</div>
+      </div>
+
+      <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" id="lembrar">
+        <label class="form-check-label" for="lembrar">Lembrar de mim</label>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-entrar">Entrar</button>
+      </div>
+    </form>
+
+    <p class="text-center mt-3 mb-0">
+      <a href="#" class="link-suave">Esqueceu sua senha?</a>
+    </p>
+
+    <hr class="divisor my-4">
+
+    <p class="text-center mb-0">
+      Não tem uma conta?
+      <a href="cadastro.html" class="fw-bold">Inscreva-se no Spotify</a>
+    </p>
+  </main>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    const form = document.getElementById('form-login');
+    const email = document.getElementById('email');
+    const senha = document.getElementById('senha');
+    const botaoVer = document.getElementById('ver-senha');
+    const btnTema = document.getElementById("btn-tema");
+
+    // Lógica corrigida para Mostrar / Ocultar Senha
+    botaoVer.addEventListener('click', () => {
+      const oculta = senha.type === 'password';
+      
+      senha.type = oculta ? 'text' : 'password';
+      
+      // Se a palavra-passe passa a estar visível, exibe o olho aberto; se oculta, o olho cortado
+      botaoVer.innerHTML = oculta ? '<i class="bi bi-eye"></i>' : '<i class="bi bi-eye-slash"></i>';
+      botaoVer.setAttribute('aria-label', oculta ? 'Ocultar senha' : 'Mostrar senha');
+    });
+
+    // Validação de formulário
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const okEmail = email.value.trim() !== '';
+      const okSenha = senha.value.trim() !== '';
+
+      document.getElementById('erro-email').classList.toggle('d-none', okEmail);
+      document.getElementById('erro-senha').classList.toggle('d-none', okSenha);
+
+      if (okEmail && okSenha) {
+        alert('Login enviado com sucesso (demonstração).');
+      }
+    });
+
+    // Função de alternância de tema
+    function atualizarBotao() {
+      const escuro = document.body.classList.contains("escuro");
+      btnTema.innerHTML = escuro
+        ? '<i class="bi bi-sun-fill"></i> Tema claro'
+        : '<i class="bi bi-moon-stars-fill"></i> Tema escuro';
+    }
+
+    if (localStorage.getItem("tema") === "escuro") {
+      document.body.classList.add("escuro");
+    }
+
+    atualizarBotao();
+
+    btnTema.addEventListener("click", function () {
+      document.body.classList.toggle("escuro");
+      localStorage.setItem("tema", document.body.classList.contains("escuro") ? "escuro" : "claro");
+      atualizarBotao();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrever-se - Spotify</title>
+  <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+    /* ===== Tema Claro (Padrão) ===== */
+    body {
+      background: #ffffff;
+      min-height: 100vh;
+      color: #121212;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Logo do Spotify em preto no tema claro */
+    .logo-spotify img {
+      filter: brightness(0);
+      transition: filter 0.3s;
+    }
+
+    .login-card {
+      max-width: 450px;
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .login-card .form-control {
+      background: #ffffff;
+      color: #121212;
+      border: 1px solid #727272;
+      padding: .75rem;
+    }
+
+    .login-card .form-control:hover { border-color: #000; }
+
+    .login-card .form-control:focus {
+      border-color: #000;
+      box-shadow: 0 0 0 2px #000;
+    }
+
+    .login-card .form-control::placeholder { color: #6a6a6a; }
+
+    .btn-entrar {
+      background: #1ed760;
+      color: #000;
+      font-weight: 700;
+      border-radius: 500px;
+      padding: .8rem;
+    }
+
+    .btn-entrar:hover { background: #3be477; color: #000; }
+
+    .btn-social {
+      border: 1px solid #727272;
+      color: #121212;
+      border-radius: 500px;
+      padding: .7rem;
+      font-weight: 700;
+    }
+
+    .btn-social:hover { border-color: #000; color: #000; }
+
+    .divisor { border-color: #ccc; opacity: 1; }
+    .login-card a { color: #121212; }
+    .link-suave { color: #535353 !important; text-decoration: none; }
+    .link-suave:hover { color: #000 !important; text-decoration: underline; }
+
+    /* ===== Tema Escuro ===== */
+    body.escuro {
+      background: linear-gradient(#1f1f1f, #000 60%);
+      color: #fff;
+    }
+
+    /* Restaura o logótipo branco no tema escuro */
+    body.escuro .logo-spotify img {
+      filter: none;
+    }
+
+    body.escuro .login-card {
+      background: #121212;
+      border: none;
+      box-shadow: none;
+    }
+
+    body.escuro .login-card .form-control {
+      background: #121212;
+      color: #fff;
+      border-color: #727272;
+    }
+
+    body.escuro .login-card .form-control:hover,
+    body.escuro .login-card .form-control:focus {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px #fff;
+    }
+
+    body.escuro .login-card .form-control::placeholder { color: #a7a7a7; }
+
+    body.escuro .btn-social {
+      border-color: #727272;
+      color: #fff;
+    }
+
+    body.escuro .btn-social:hover { border-color: #fff; color: #fff; }
+
+    body.escuro .divisor { border-color: #292929; }
+    body.escuro .login-card a { color: #fff; }
+    body.escuro .link-suave { color: #a7a7a7 !important; }
+    body.escuro .link-suave:hover { color: #fff !important; }
+  
+    /* ===== Lista de inscritos ===== */
+    .lista-inscritos .list-group-item { color: inherit; border-color: #e0e0e0; }
+    body.escuro .lista-inscritos .list-group-item { border-color: #292929; }
+  </style>
+</head>
+
+<body class="d-flex flex-column align-items-center justify-content-center py-5 px-3 position-relative">
+
+  <button type="button" id="btn-tema" class="btn btn-outline-warning position-absolute top-0 end-0 m-3" aria-label="Alternar tema claro e escuro">
+    <i class="bi bi-moon-stars-fill"></i> Tema escuro
+  </button>
+
+  <a href="index.html" class="logo-spotify mb-4" aria-label="Voltar para a página inicial">
+    <img src="imagens/spotify.svg" width="142" alt="Spotify">
+  </a>
+
+  <main class="login-card w-100">
+    <h1 class="h2 fw-bold text-center mb-4">Inscreva-se no Spotify</h1>
+
+    <form id="form-cadastro" novalidate>
+      <div class="mb-3">
+        <label for="nome" class="form-label fw-bold">Nome</label>
+        <input type="text" class="form-control" id="nome" name="nome" placeholder="Como devemos chamar você?" maxlength="100" autocomplete="name" required>
+        <div class="text-danger small mt-1 d-none" id="erro-nome">Informe seu nome (até 100 caracteres).</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label fw-bold">E-mail</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="nome@dominio.com" autocomplete="email" required>
+        <div class="text-danger small mt-1 d-none" id="erro-email">Informe um e-mail válido.</div>
+      </div>
+
+      <div class="mb-4">
+        <label for="mensagem" class="form-label fw-bold">Mensagem</label>
+        <textarea class="form-control" id="mensagem" name="mensagem" rows="3" placeholder="Escreva sua mensagem" maxlength="500" required></textarea>
+        <div class="text-danger small mt-1 d-none" id="erro-mensagem">Escreva uma mensagem (até 500 caracteres).</div>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" id="btn-cadastrar" class="btn btn-entrar">Inscrever-se</button>
+      </div>
+
+      <p id="aviso" class="text-center small mt-3" role="status"></p>
+    </form>
+
+    <hr class="divisor my-4">
+
+    <h2 class="h6 fw-bold text-center">Mensagens recebidas</h2>
+    <ul id="lista" class="list-group list-group-flush lista-inscritos mb-4"></ul>
+
+    <p class="text-center mb-0">
+      Já tem uma conta?
+      <a href="login.html" class="fw-bold">Faça login aqui</a>
+    </p>
+  </main>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    const btnTema = document.getElementById("btn-tema");
+
+    function atualizarBotao() {
+      const escuro = document.body.classList.contains("escuro");
+      btnTema.innerHTML = escuro
+        ? '<i class="bi bi-sun-fill"></i> Tema claro'
+        : '<i class="bi bi-moon-stars-fill"></i> Tema escuro';
+    }
+
+    if (localStorage.getItem("tema") === "escuro") {
+      document.body.classList.add("escuro");
+    }
+    atualizarBotao();
+
+    btnTema.addEventListener("click", function () {
+      document.body.classList.toggle("escuro");
+      localStorage.setItem("tema", document.body.classList.contains("escuro") ? "escuro" : "claro");
+      atualizarBotao();
+    });
+  </script>
+
+  <!-- type="module" é obrigatório por causa do import -->
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
